@@ -29,12 +29,12 @@ class Ball1:
     def __init__(self):
         self.x,self.y=random.randint(0,800),599
         self.frame=0
+        self.speed=random.randint(1,5)
         self.image=load_image('ball21x21.png')
 
     def update(self):
-        pass
-
-
+        if self.y>=50:
+            self.y-=self.speed
 
     def draw(self):
         self.image.draw(self.x,self.y)
