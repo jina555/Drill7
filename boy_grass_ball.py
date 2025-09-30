@@ -29,11 +29,11 @@ class Ball_small:
     def __init__(self):
         self.x,self.y=random.randint(0,800),599
         self.frame=0
-        self.speed=random.randint(3,7)
+        self.speed=random.randint(3,9)
         self.image=load_image('ball21x21.png')
 
     def update(self):
-        if self.y>=50:
+        if self.y>=60:
             self.y-=self.speed
 
     def draw(self):
@@ -43,11 +43,11 @@ class Ball_big:
     def __init__(self):
         self.x,self.y=random.randint(0,800),599
         self.frame=0
-        self.speed=random.randint(2,5)
+        self.speed=random.randint(2,12)
         self.image=load_image('ball41x41.png')
 
     def update(self):
-        if self.y>=50:
+        if self.y>=60:
             self.y-=self.speed
 
     def draw(self):
@@ -69,7 +69,7 @@ def reset_world():
     global team
     global world
     global balls
-    global balls2
+
 
 
     running=True
@@ -81,13 +81,9 @@ def reset_world():
     team=[Boy()for i in range(10)]
     world+=team
 
-    balls=[Ball_small() for i in range(10)]
+    balls=[random.choice([Ball_small,Ball_big])() for i in range(20)]
+
     world+=balls
-
-    balls2=[Ball_big() for i in range(10)]
-    world+=balls2
-
-
 
 
 
