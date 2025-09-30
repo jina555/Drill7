@@ -25,12 +25,26 @@ class Boy:
         self.image.clip_draw(self.frame*100,0,100,100,self.x,self.y)
 
 
-class Ball1:
+class Ball_small:
     def __init__(self):
         self.x,self.y=random.randint(0,800),599
         self.frame=0
-        self.speed=random.randint(1,5)
+        self.speed=random.randint(3,7)
         self.image=load_image('ball21x21.png')
+
+    def update(self):
+        if self.y>=50:
+            self.y-=self.speed
+
+    def draw(self):
+        self.image.draw(self.x,self.y)
+
+class Ball_big:
+    def __init__(self):
+        self.x,self.y=random.randint(0,800),599
+        self.frame=0
+        self.speed=random.randint(2,5)
+        self.image=load_image('ball41x41.png')
 
     def update(self):
         if self.y>=50:
@@ -55,6 +69,7 @@ def reset_world():
     global team
     global world
     global balls
+    global balls2
 
 
     running=True
@@ -66,8 +81,15 @@ def reset_world():
     team=[Boy()for i in range(10)]
     world+=team
 
-    balls=[Ball1() for i in range(20)]
+    balls=[Ball_small() for i in range(10)]
     world+=balls
+
+    balls2=[Ball_big() for i in range(10)]
+    world+=balls2
+
+
+
+
 
 
 
