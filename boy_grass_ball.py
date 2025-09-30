@@ -1,6 +1,15 @@
 from pico2d import *
 import random
 
+class Grass:
+    def __init__(self):
+        self.image=load_image('grass.png')
+
+    def draw(self):
+        self.image.draw(400,30)
+
+    def update(self):
+        pass
 
 def handle_events():
     global running
@@ -13,7 +22,14 @@ def handle_events():
 
 
 def reset_world():
-    pass
+    global running
+    global grass
+
+    running=True
+    world=[]
+
+    grass=Grass()
+    world.append(grass)
 
 def updated_world():
     pass
