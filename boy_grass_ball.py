@@ -38,6 +38,7 @@ def reset_world():
     global running
     global grass
     global team
+    global world
 
     running=True
     world=[]
@@ -49,10 +50,16 @@ def reset_world():
     world+=team
 
 def updated_world():
+    for o in world:
+        o.update()
     pass
 
 def render_world():
-    pass
+    clear_canvas()
+    for o in world:
+        o.draw()
+    update_canvas()
+
 
 open_canvas()
 reset_world()
