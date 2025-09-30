@@ -43,7 +43,7 @@ class Ball_big:
     def __init__(self):
         self.x,self.y=random.randint(0,800),599
         self.frame=0
-        self.speed=random.randint(2,12)
+        self.speed=random.randint(3,12)
         self.image=load_image('ball41x41.png')
 
     def update(self):
